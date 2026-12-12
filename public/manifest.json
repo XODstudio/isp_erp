@@ -4,7 +4,7 @@
   "description": "Aplikasi Pemesanan Layanan Facility Service, Pest Control, & Anti Rayap PT. Intan Selaras Pertiwi",
   "start_url": "/",
   "display": "standalone",
-  "background_color": "#0284c7",
+  "background_color": "#ffffff",
   "theme_color": "#0284c7",
   "orientation": "portrait-primary",
   "icons": [
