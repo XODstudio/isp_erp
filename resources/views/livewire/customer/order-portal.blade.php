@@ -385,7 +385,7 @@
                     <button wire:click="$set('showCalcModal', false)" class="w-8 h-8 rounded-full bg-white/15 hover:bg-white/25 flex items-center justify-center"><i class="fa-solid fa-xmark"></i></button>
                 </div>
                 <div class="p-5 space-y-4 max-h-[85vh] overflow-y-auto">
-                    <div class="grid grid-cols-2 gap-3 text-xs">
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
                         <div>
                             <label class="block font-bold text-slate-700 mb-1">Tipe Properti</label>
                             <select wire:model.live="propertyMultiplier" class="w-full border border-slate-300 rounded-xl px-3 py-2 font-semibold">

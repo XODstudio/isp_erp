@@ -22,15 +22,15 @@ class OrderPortal extends Component
     public bool $onlyWarranty = false;
     public bool $voucherClaimed = false;
 
-    // Calculator Modal State
+    // Calculator Modal State (Untyped agar tidak 500 saat input dikosongkan di HP)
     public bool $showCalcModal = false;
     public ?int $selectedServiceId = null;
-    public float $propertyMultiplier = 1.0;
+    public $propertyMultiplier = '1';
     public string $propertyType = 'Rumah Tinggal';
     public string $scheduledDate = '';
-    public int $length = 10;
-    public int $width = 10;
-    public int $qty = 100;
+    public $length = 10;
+    public $width = 10;
+    public $qty = 100;
     public string $promoCode = '';
     public array $calcResult = [];
 
@@ -86,7 +86,7 @@ class OrderPortal extends Component
         $this->length = 10;
         $this->width = 10;
         $this->qty = $service->unit === 'm²' ? 100 : max(2, $service->min_qty);
-        $this->propertyMultiplier = 1.0;
+        $this->propertyMultiplier = '1';
         $this->propertyType = 'Rumah Tinggal';
         if ($this->voucherClaimed) {
             $this->promoCode = 'ISP10';
@@ -97,19 +97,22 @@ class OrderPortal extends Component
 
     public function updatedLength(): void
     {
-        $this->qty = max(1, (int) $this->length * (int) $this->width);
+        $l = (int) ($this->length ?: 0);
+        $w = (int) ($this->width ?: 0);
+        $this->qty = max(1, $l * $w);
         $this->recalculate();
     }
 
     public function updatedWidth(): void
     {
-        $this->qty = max(1, (int) $this->length * (int) $this->width);
+        $l = (int) ($this->length ?: 0);
+        $w = (int) ($this->width ?: 0);
+        $this->qty = max(1, $l * $w);
         $this->recalculate();
     }
 
     public function updatedQty(): void
     {
-        $this->qty = max(1, (int) $this->qty);
         $this->recalculate();
     }
 
@@ -134,11 +137,14 @@ class OrderPortal extends Component
             return;
         }
 
+        $safeQty = max(1, (int) ($this->qty ?: 1));
+        $safeMultiplier = (float) ($this->propertyMultiplier ?: 1.0);
+
         $calculator = app(PricingCalculatorService::class);
         $this->calcResult = $calculator->calculate(
             $service,
-            max(1, (int) $this->qty),
-            (float) $this->propertyMultiplier,
+            $safeQty,
+            $safeMultiplier,
             $this->promoCode
         );
     }
@@ -152,8 +158,8 @@ class OrderPortal extends Component
             'service_id' => $service->id,
             'service_name' => $service->name,
             'unit' => $service->unit,
-            'length' => $service->unit === 'm²' ? $this->length : null,
-            'width' => $service->unit === 'm²' ? $this->width : null,
+            'length' => $service->unit === 'm²' ? max(1, (int) ($this->length ?: 1)) : null,
+            'width' => $service->unit === 'm²' ? max(1, (int) ($this->width ?: 1)) : null,
             'qty' => $this->calcResult['billable_qty'],
             'rate' => $this->calcResult['effective_rate'],
             'subtotal' => $this->calcResult['subtotal'],
@@ -198,7 +204,7 @@ class OrderPortal extends Component
                 'customer_phone' => $this->customerPhone,
                 'branch' => $this->branch,
                 'property_type' => $this->propertyType,
-                'property_multiplier' => $this->propertyMultiplier,
+                'property_multiplier' => (float) ($this->propertyMultiplier ?: 1.0),
                 'scheduled_date' => $this->scheduledDate,
                 'voucher_code' => $this->cart[0]['voucher_code'] ?? null,
                 'subtotal' => $subtotal,
