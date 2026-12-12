@@ -1,0 +1,24 @@
+{
+  "name": "ISP Order & ERP — PT. Intan Selaras Pertiwi",
+  "short_name": "ISP Order",
+  "description": "Aplikasi Pemesanan Layanan Facility Service, Pest Control, & Anti Rayap PT. Intan Selaras Pertiwi",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#0284c7",
+  "theme_color": "#0284c7",
+  "orientation": "portrait-primary",
+  "icons": [
+    {
+      "src": "/images/isp.jpg",
+      "sizes": "192x192",
+      "type": "image/jpeg",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "/images/isp.jpg",
+      "sizes": "512x512",
+      "type": "image/jpeg",
+      "purpose": "any maskable"
+    }
+  ]
+}
