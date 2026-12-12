@@ -19,38 +19,65 @@
         @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
         body { font-family: 'Plus Jakarta Sans', sans-serif; }
         [x-cloak] { display: none !important; }
+
+        /* Animasi Loading Bar Splash Screen */
+        @keyframes ispProgress {
+            0% { width: 0%; }
+            100% { width: 100%; }
+        }
+        .isp-progress-bar {
+            animation: ispProgress 1s ease-out forwards;
+        }
     </style>
 </head>
 <body class="bg-[#f5f7fa] text-slate-800 antialiased">
 
     <!-- ANIMATED PWA SPLASH SCREEN -->
-    <div x-cloak
-         x-data="{
-            showSplash: !sessionStorage.getItem('isp_splash_shown')
-         }"
-         x-init="if (showSplash) { setTimeout(() => { showSplash = false; sessionStorage.setItem('isp_splash_shown', '1'); }, 1100); }"
-         x-show="showSplash"
-         x-transition:leave="transition ease-in-out duration-500"
-         x-transition:leave-start="opacity-100 scale-100"
-         x-transition:leave-end="opacity-0 scale-105"
-         class="fixed inset-0 z-[9999] bg-gradient-to-br from-sky-700 via-sky-600 to-blue-700 flex flex-col items-center justify-center text-white px-6">
+    <div id="isp-splash"
+         style="z-index: 99999; transition: opacity 0.45s ease, transform 0.45s ease;"
+         class="fixed inset-0 bg-gradient-to-br from-sky-700 via-sky-600 to-blue-700 flex flex-col items-center justify-center text-white px-6">
         
-        <!-- Logo Container dengan Animasi Halus -->
-        <div class="bg-white p-4 rounded-3xl shadow-2xl shadow-sky-950/30 animate-bounce">
-            <img src="{{ asset('images/isp.jpg') }}" alt="ISP Logo" class="h-16 w-auto object-contain">
+        <!-- Logo Lebih Kecil & Rapi -->
+        <div class="bg-white px-4 py-3 rounded-2xl shadow-xl shadow-sky-950/30 flex items-center justify-center">
+            <img src="{{ asset('images/isp.jpg') }}" alt="ISP Logo" class="h-10 w-auto object-contain">
         </div>
 
         <!-- Brand Title -->
-        <div class="mt-5 text-center space-y-1">
-            <h1 class="text-xl font-extrabold tracking-tight">ISP ORDER</h1>
-            <p class="text-xs text-sky-100 font-medium">PT. Intan Selaras Pertiwi &bull; Facility & Pest Control</p>
+        <div class="mt-4 text-center space-y-0.5">
+            <h1 class="text-base font-extrabold tracking-tight">ISP ORDER</h1>
+            <p class="text-[11px] text-sky-100 font-medium">PT. Intan Selaras Pertiwi</p>
         </div>
 
-        <!-- Loading Indicator -->
-        <div class="mt-6 w-32 h-1.5 bg-white/20 rounded-full overflow-hidden">
-            <div class="h-full bg-amber-400 rounded-full animate-pulse w-full"></div>
+        <!-- Animasi Loading Bar + Spinner -->
+        <div class="mt-5 w-36 h-1.5 bg-white/25 rounded-full overflow-hidden">
+            <div class="h-full bg-amber-400 rounded-full isp-progress-bar"></div>
+        </div>
+        <div class="mt-2.5 flex items-center gap-1.5 text-[10px] text-sky-100/90 font-semibold">
+            <i class="fa-solid fa-circle-notch fa-spin"></i>
+            <span>Memuat sistem...</span>
         </div>
     </div>
+
+    <script>
+        (function () {
+            const splash = document.getElementById('isp-splash');
+            if (!splash) return;
+
+            // Kalau sudah pernah tampil di sesi ini, langsung hapus seketika
+            if (sessionStorage.getItem('isp_splash_shown')) {
+                splash.remove();
+                return;
+            }
+
+            // Tampil 1.1 detik, lalu fade-out halus & hapus permanen dari DOM
+            setTimeout(() => {
+                splash.style.opacity = '0';
+                splash.style.transform = 'scale(1.03)';
+                sessionStorage.setItem('isp_splash_shown', '1');
+                setTimeout(() => splash.remove(), 450);
+            }, 1100);
+        })();
+    </script>
 
     {{ $slot }}
 
